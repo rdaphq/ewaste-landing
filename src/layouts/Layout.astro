@@ -2,6 +2,7 @@
 import '../styles/global.css'
 
 import Navbar from '../components/Navbar.astro'
+import Footer from '../components/Footer.astro'
 ---
 
 <!doctype html>
@@ -21,12 +22,14 @@ import Navbar from '../components/Navbar.astro'
 		<!-- ICONS -->
 		<link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-thin-straight/css/uicons-thin-straight.css'>
 		<link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+		<link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-brands/css/uicons-brands.css'>
 
 		<title>WasteID — Trazabilidad de Residuos Electrónicos en LAC</title>
 	</head>
 	<body>
 		<Navbar />
 		<slot />
+		<Footer />
 	</body>
 </html>
 

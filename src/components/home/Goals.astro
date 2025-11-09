@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets'
+
+import Logo from '../../../public/favicon.png';
+
+const goals = [
+    {
+        icon: 'fi fi-rr-dashboard-monitor',
+        title: 'Monitoreo y trazabilidad',
+        description: 'Proveer un prototipo digital que permita al sector público (gobernanza, criterios ASG/ESG) y privado (grandes generadores) acceder en tiempo real al destino de sus residuos.',
+        accent: 'bg-[#0073eb]',
+    },
+    {
+        icon: 'fi fi-rr-roadmap',
+        title: 'Mapeo de flujos',
+        description: 'Visualizar y analizar los flujos de e-waste en LAC, identificando puntos críticos desde la generación hasta el destino final.',
+        accent: 'bg-[#37d87a]'
+    },
+    {
+        icon: 'fi fi-rr-lock-open-alt',
+        title: 'Solución abierta',
+        description: 'Construir una plataforma escalable y replicable que fomente la reducción del impacto ambiental y social del e-waste.',
+        accent: 'bg-[#97F7C7]'
+    },
+    {
+        icon: 'fi fi-rr-tour-virtual',
+        title: 'Visión 360°',
+        description: 'Integrar datos de múltiples fuentes (ONU, Banco Mundial, gobiernos locales) para ofrecer una visión completa del ciclo de vida del e-waste.',
+        accent: 'bg-[#59bad8]'
+    }
+]
+---
+
+<section id="goals">
+    <div class="bg-zinc-950 text-white py-20">
+        <div class="text-center max-w-5xl mx-auto mb-10">
+            <div class="deco mb-4 mx-auto"></div>
+            <h2 class="text-4xl sm:text-6xl font-bold tracking-tight text-balance mb-4 px-10">Objetivos</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 max-w-6xl mx-auto gap-4 px-8 2xl:px-0">
+            {goals.map(goal => (
+                <div class="goal w-full relative">
+                    <div class="goal-icon">
+                        <i class={goal.icon}></i>
+                    </div>
+
+                    <div class="goal-text z-2 relative">
+                        <h3 class="text-2xl font-bold tracking-tight text-balance mb-2">{goal.title}</h3>
+                        <p class="text-lg">{goal.description}</p>
+                    </div>
+
+                    <div class={`goal-blob backdrop-blur-md absolute blur-3xl -top-5 -right-5 h-20 w-40 -rotate-14 rounded-full ${goal.accent}`}></div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .deco {
+        width: 3rem;
+        height: .5rem;
+        background-color: #00438b;
+    }
+
+    .goal {
+        padding: 2.5rem;
+        overflow: hidden;
+        border-radius: 1rem;
+        border: 1px solid #ffffff10;
+        background: linear-gradient(160deg, transparent 60%, #ffffff10);
+    }
+
+    .goal-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+</style>

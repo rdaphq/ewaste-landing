@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+
+import Logo from '../../public/favicon.png';
+
+const devs = [
+    {
+        name: 'Richard Brito',
+        preferredLink: 'https://github.com/mrrern'
+    },
+    {
+        name: 'Reinaldo Diaz',
+        preferredLink: 'https://github.com/pitagorasman'
+    },
+    {
+        name: 'Laura Rodriguez',
+        preferredLink: '#'
+    },
+    {
+        name: 'Andrés Flores',
+        preferredLink: 'https://github.com/Andyflow28'
+    },
+    {
+        name: 'Roman Duarte',
+        preferredLink: 'https://github.com/rdaphq'
+    }
+]
+
+const links = [
+    {
+        icon: 'fi fi-brands-youtube',
+        path: 'https://youtu.be/EAzlR5bVmdI'
+    },
+    {
+        icon: 'fi fi-brands-github',
+        path: 'https://github.com/mrrern/waste_id'
+    }
+]
+---
+
+<footer>
+    <div class="py-20 text-zinc-800">
+        <div class="mb-10">
+            <Image src={Logo} alt='WasteID Logo' class="w-30 mx-auto" />
+        </div>
+
+        <div class="mb-10 flex items-center justify-center gap-4">
+            {links.map(link => (
+                <a href={link.path} class="text-4xl hover:opacity-40"><i class={link.icon}></i></a>
+            ))}
+        </div>
+
+        <div class="text-center mx-auto px-8 2xl:px-0">
+            <p class="mb-2 text-xs">Proyecto desarrollado por:</p>
+            <div class="flex items-center justify-center flex-wrap text-sm gap-6">
+                {devs.map(dev => (
+                    <a href={dev.preferredLink} class="tracking-tight font-medium flex items-center justify-center gap-2 hover:opacity-40">{dev.name} <i class="fi fi-rr-arrow-up-right-from-square"></i></a>
+                ))}
+            </div>
+        </div>
+    </div>
+</footer>
