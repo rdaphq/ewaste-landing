@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets'
+
+import Phones from '../../assets/phones.jpg'
+---
+
+<section id="problem">
+    <div class="bg-blue-900 text-white py-20 h-screen overflow-hidden">
+        <div class="text-center max-w-5xl mx-auto">
+            <h2 class="text-6xl font-bold tracking-tight text-balance mb-4 px-10">Problema</h2>
+            <p class="text-xl mb-6">
+                Latinoamérica y el Caribe generan aproximadamente 1.3 millones de toneladas de residuos electrónicos anuales. Menos del 3% recibe un tratamiento formal; el resto (≈97%) termina en vertederos a cielo abierto o en circuitos informales, poniendo en riesgo ecosistemas y la salud de comunidades vulnerables.
+            </p>
+            <span class="text-sm text-white/60">
+                WasteID busca visibilizar estos flujos y ofrecer una solución de trazabilidad digital que facilite el monitoreo y la toma de decisiones.
+            </span>
+        </div>
+
+        <div class="overflow-clip rounded-full mx-auto mt-12">
+            <Image src={Phones} alt='Phones' class='w-full mx-auto' />
+        </div>
+    </div>
+</section>

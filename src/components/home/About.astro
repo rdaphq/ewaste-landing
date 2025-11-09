@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets'
+
+import Bg from '../../assets/illustration.jpg'
+---
+
+<section id="about" class="about">
+    <div class="about-container max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center py-20 md:py-10">
+        <div class="max-w-5xl mx-auto text-center md:text-left px-8">
+            <div class="deco mb-4 mx-auto md:mx-0"></div>
+            <h2 class="text-6xl font-bold tracking-tight text-balance mb-4">¿Qué es WasteID?</h2>
+            <p class="text-base/relaxed md:text-xl/relaxed">
+                Es la solución tecnológica y plataforma web propuesta para el reto <b>E-Waste 360°</b>. Su objetivo es construir un sistema open source de análisis y visualización que integre datos abiertos sobre la generación, comercio, gestión e impacto de los residuos electrónicos (e-waste) en Latinoamérica y el Caribe (LAC).
+            </p>
+        </div>
+
+        <div>
+            <Image src={Bg} alt='Illustration' class='w-full max-w-xl mx-auto' />
+        </div>
+    </div>
+</section>
+
+<style>
+    .deco {
+        width: 3rem;
+        height: .5rem;
+        background-color: #00438b;
+    }
+</style>

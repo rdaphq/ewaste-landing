@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Logo from '../../public/favicon.png';
+---
+
+<nav class="flex items-center justify-center fixed top-0 w-full h-20 z-50">
+    <div class="flex items-center justify-between w-[84%] max-w-2xl bg-black/16 backdrop-blur-sm shadow-xl px-4 py-1 rounded-2xl border border-white/20">
+        <a href="/">
+            <Image src={Logo} alt="WasteID Logo" class='w-10'>
+        </a>
+
+        <div class="nav-links items-center gap-5 text-white hidden md:flex mr-1">
+            <a href="#about" class="nav-link">¿Qué es?</a>
+            <a href="#problem" class="nav-link">Problema</a>
+            <a href="#goals" class="nav-link">Objetivos</a>
+        </div>
+
+        <div class="mobile md:hidden">
+            <!-- WHEN THIS BUTTON IS CLICKED, TOGGLE THE MOBILE NAVBAR -->
+            <button><i class="fi fi-rr-menu-burger text-white text-2xl relative top-0.5"></i></button>
+        </div>
+    </div>
+
+    <!-- THIS PROXY IS MEANT TO CLOSE THE MOBILE NAVBAR AND ONLY APPEARS WHEN THE MOBILE NAVBAR IS OPEN -->
+    <div class="nav-proxy absolute top-0 left-0 h-screen w-screen bg-black/40 z-55"></div>
+
+    <div class="nav-mobile z-60 absolute top-0 right-0 w-4/5 h-screen bg-black flex flex-col items-start text-2xl px-4 py-16 gap-5 text-cyan-50">
+        <a href="#about" class="nav-link">¿Qué es?</a>
+        <a href="#problem" class="nav-link">Problema</a>
+        <a href="#goals" class="nav-link">Objetivos</a>
+
+        <!-- THIS BUTTON IS MEANT TO CLOSE THE MOBILE NAVBAR -->
+        <button class="absolute right-6 top-6 cursor-pointer"><i class="fi fi-rr-cross"></i></button>
+    </div>
+</nav>
+
+<script>
+    import { gsap } from "gsap";
+
+    const navMobile = document.querySelector('.nav-mobile');
+    const navProxy = document.querySelector('.nav-proxy');
+    const openButton = document.querySelector('.mobile button');
+    const closeButton = document.querySelector('.nav-mobile button');
+
+    // Hide proxy and mobile navbar by default
+    gsap.set(navMobile, { xPercent: 100, display: 'none' });
+    gsap.set(navProxy, { autoAlpha: 0, display: 'none' });
+
+    const openNavbar = () => {
+        gsap.set(navMobile, { display: 'flex' });
+        gsap.set(navProxy, { display: 'block' });
+        gsap.to(navMobile, { xPercent: 0, duration: 0.5, ease: "power2.out" });
+        gsap.to(navProxy, { autoAlpha: 1, duration: 0.5 });
+    };
+
+    const closeNavbar = () => {
+        gsap.to(navMobile, { xPercent: 100, duration: 0.5, ease: "power2.in", onComplete: () => gsap.set(navMobile, { display: 'none' }) });
+        gsap.to(navProxy, { autoAlpha: 0, duration: 0.5, onComplete: () => gsap.set(navProxy, { display: 'none' }) });
+    };
+
+    openButton?.addEventListener('click', openNavbar);
+    closeButton?.addEventListener('click', closeNavbar);
+    navProxy?.addEventListener('click', closeNavbar);
+</script>
+
+<style>
+    .fi {
+		line-height: 0;
+		margin: 0;
+	}
+
+    .nav-link {
+        text-shadow: 0 0 .3rem #00000060;
+        transition: all .2s ease;
+    }
+
+    .nav-link:hover {
+        opacity: .7;
+        transform: translateY(-.2rem);
+    }
+</style>

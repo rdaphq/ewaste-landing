@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+.debug {
+    border: 1px solid #af4;
+}
+
+.fi {
+    line-height: 0;
+    margin: 0;
+}
